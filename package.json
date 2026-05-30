@@ -1,0 +1,36 @@
+{
+  "name": "mockito-javascript-samples",
+  "version": "1.0.0",
+  "description": "JavaScript testing samples for the Mockito project",
+  "main": "src/main/javascript/calculator.js",
+  "scripts": {
+    "test": "jest --watchAll",
+    "test:ci": "jest --ci --coverage"
+  },
+  "keywords": [
+    "javascript",
+    "testing",
+    "jest",
+    "mockito"
+  ],
+  "author": "Mockito Sample Project",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "babel-jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "src/main/javascript/*.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": [
+      "text",
+      "lcov"
+    ],
+    "setupFiles": [
+      "<rootDir>/src/test/javascript/setup-dom.js"
+    ]
+  }
+}
