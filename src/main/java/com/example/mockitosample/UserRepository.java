@@ -1,0 +1,12 @@
+package com.example.mockitosample;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface UserRepository {
+    List<User> getAllUsers();
+    
+    Optional<User> findById(Long id);
+    
+    boolean addUser(User user);
+}
