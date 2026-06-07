@@ -1,7 +1,6 @@
 package com.example.mockitosample;
 
 import java.util.List;
-import java.util.ArrayList;
 
 public class UserService {
     private UserRepository userRepository;
@@ -16,11 +15,18 @@ public class UserService {
             .toList();
     }
     
-    public String getUserById(Long id) {
-        return userRepository.findById(id).map(user -> user.getName()).orElse("User not found");
+    public User getUser(Long id) {
+        return userRepository.findById(id).orElse(null);
     }
     
     public boolean addUser(String name) {
         return userRepository.addUser(new User(name));
+    }
+    
+    public User createUser(User user) {
+        if (userRepository.addUser(user)) {
+            return user;
+        }
+        return null;
     }
 }

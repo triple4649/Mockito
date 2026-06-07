@@ -29,8 +29,8 @@ public class ApiServiceTest {
     @Test
     void testGetAllUsers() {
         // Arrange
-        User user1 = new User(1L, "Alice", "alice@example.com");
-        User user2 = new User(2L, "Bob", "bob@example.com");
+        User user1 = new User(1L, "Alice");
+        User user2 = new User(2L, "Bob");
         List<User> expectedUsers = Arrays.asList(user1, user2);
         
         when(apiClient.getUsers()).thenReturn(expectedUsers);
@@ -50,7 +50,7 @@ public class ApiServiceTest {
     void testGetUserById_Success() {
         // Arrange
         Long userId = 1L;
-        User expectedUser = new User(userId, "Alice", "alice@example.com");
+        User expectedUser = new User(userId, "Alice");
         
         when(apiClient.getUser(userId)).thenReturn(Optional.of(expectedUser));
         
@@ -81,8 +81,8 @@ public class ApiServiceTest {
     @Test
     void testCreateUser() {
         // Arrange
-        User newUser = new User(null, "Charlie", "charlie@example.com");
-        User createdUser = new User(3L, "Charlie", "charlie@example.com"); // Simulate server-generated ID
+        User newUser = new User("Charlie");
+        User createdUser = new User(3L, "Charlie"); // Simulate server-generated ID
         
         when(apiClient.createUser(newUser)).thenReturn(createdUser);
         
@@ -92,7 +92,6 @@ public class ApiServiceTest {
         // Assert
         assertNotNull(actualCreatedUser.getId());
         assertEquals("Charlie", actualCreatedUser.getName());
-        assertEquals("charlie@example.com", actualCreatedUser.getEmail());
         verify(apiClient, times(1)).createUser(newUser);
     }
     

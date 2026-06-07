@@ -9,4 +9,11 @@ public interface UserRepository {
     Optional<User> findById(Long id);
     
     boolean addUser(User user);
+    
+    default User createUser(User user) {
+        if (addUser(user)) {
+            return user;
+        }
+        return null;
+    }
 }
