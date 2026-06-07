@@ -48,7 +48,7 @@ public class UserServiceTest {
     @Test
     void testGetUserById() {
         // Arrange
-        User user = new User(1L, "Alice");
+        User user = new User(1L, "Alice", "alice@example.com");
         
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(userRepository.findById(999L)).thenReturn(Optional.empty());
@@ -67,8 +67,6 @@ public class UserServiceTest {
     @Test
     void testAddUser() {
         // Arrange
-        User user = new User("Charlie");
-        
         when(userRepository.addUser(any(User.class))).thenReturn(true);
         
         // Act
@@ -76,6 +74,6 @@ public class UserServiceTest {
         
         // Assert
         assertTrue(result);
-        verify(userRepository).addUser(any(User.class));
+        verify(userRepository).addUser(argThat(user -> "Charlie".equals(user.getName())));
     }
 }

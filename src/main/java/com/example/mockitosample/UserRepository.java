@@ -10,6 +10,10 @@ public interface UserRepository {
     
     boolean addUser(User user);
     
+    default void deleteById(Long id) {
+        // Default implementation - to be implemented by concrete classes
+    }
+    
     default User createUser(User user) {
         if (addUser(user)) {
             return user;

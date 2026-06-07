@@ -31,8 +31,8 @@ public class UserControllerTest {
     @Test
     void testGetAllUsers() {
         // Arrange
-        User user1 = new User(1L, "John Doe");
-        User user2 = new User(2L, "Jane Smith");
+        User user1 = new User(1L, "John Doe", "john@example.com");
+        User user2 = new User(2L, "Jane Smith", "jane@example.com");
         List<User> expectedUsers = Arrays.asList(user1, user2);
         
         when(userService.getUsers()).thenReturn(expectedUsers);
@@ -51,7 +51,7 @@ public class UserControllerTest {
     void testGetUserById_Success() {
         // Arrange
         Long userId = 1L;
-        User expectedUser = new User(userId, "John Doe");
+        User expectedUser = new User(userId, "John Doe", "john@example.com");
         
         when(userService.getUser(userId)).thenReturn(expectedUser);
         
@@ -85,8 +85,8 @@ public class UserControllerTest {
     @Test
     void testCreateUser() {
         // Arrange
-        User newUser = new User("Bob Johnson");
-        User savedUser = new User(3L, "Bob Johnson");
+        User newUser = new User(0L, "Bob Johnson", "bob@example.com");
+        User savedUser = new User(3L, "Bob Johnson", "bob@example.com");
         
         when(userService.createUser(newUser)).thenReturn(savedUser);
         
