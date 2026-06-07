@@ -7,12 +7,13 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
+@ExtendWith(MockitoExtension.class)
 public class UserServiceTest {
     
     @Mock
@@ -21,10 +22,7 @@ public class UserServiceTest {
     @InjectMocks
     private UserService userService;
     
-    @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this);
-    }
+
     
     @Test
     void testGetAllUserNames() {
@@ -54,12 +52,12 @@ public class UserServiceTest {
         when(userRepository.findById(999L)).thenReturn(Optional.empty());
         
         // Act
-        String name1 = userService.getUserById(1L);
-        String name2 = userService.getUserById(999L);
+        User foundUser1 = userService.getUserById(1L);
+        User foundUser2 = userService.getUserById(999L);
         
         // Assert
-        assertEquals("Alice", name1);
-        assertEquals("User not found", name2);
+        assertEquals("Alice", foundUser1.getName());
+        assertNull(foundUser2);
         verify(userRepository).findById(1L);
         verify(userRepository).findById(999L);
     }
